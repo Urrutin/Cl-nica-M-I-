@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica M-I — Agendar Consulta</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-logo">🏥</div>
+    <div>
+      <div class="header-title">Clínica M-I</div>
+      <div class="header-subtitle">Diagnóstico · Tratamiento · Rehabilitación · Sonsonate</div>
+    </div>
+  </div>
+  <div class="header-contact">
+    <a href="tel:24502133">📞 2450-2133</a>
+    <a href="https://wa.me/50374575938" target="_blank">💬 7457-5938</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step active" id="si1"><div class="step-circle">1</div><div class="step-label">Especialidad</div></div>
+    <div class="step-line" id="ln1"></div>
+    <div class="step" id="si2"><div class="step-circle">2</div><div class="step-label">Fecha</div></div>
+    <div class="step-line" id="ln2"></div>
+    <div class="step" id="si3"><div class="step-circle">3</div><div class="step-label">Datos</div></div>
+    <div class="step-line" id="ln3"></div>
+    <div class="step" id="si4"><div class="step-circle">4</div><div class="step-label">Confirmar</div></div>
+  </div>
+
+  <!-- STEP 1: Especialidad -->
+  <div class="card" id="sc1">
+    <div class="card-header">
+      <div class="card-icon">🩺</div>
+      <h2>Selecciona la especialidad</h2>
+    </div>
+    <p class="card-subtitle">Elige al especialista que necesitas. Contamos con médicos altamente calificados para cada área.</p>
+    <div class="info-banner">⏱ Horario de atención: Lunes a Viernes 8:00am – 5:00pm · Sábados 8:00am – 12:00pm</div>
+    <div class="specialty-grid">
+      <div class="spc-card" onclick="selectSpc(this,'Otorrinolaringólogo','Oídos, nariz y garganta')">
+        <div class="spc-icon">👂</div>
+        <div class="spc-name">Otorrinolaringólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Médico Internista','Medicina interna general')">
+        <div class="spc-icon">🩺</div>
+        <div class="spc-name">Médico Internista</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Endocrinólogo','Hormonas y metabolismo')">
+        <div class="spc-icon">🔬</div>
+        <div class="spc-name">Endocrinólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Nefrólogo','Riñones y vías urinarias')">
+        <div class="spc-icon">🫘</div>
+        <div class="spc-name">Nefrólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Psiquiatra','Salud mental y psiquiatría')">
+        <div class="spc-icon">🧠</div>
+        <div class="spc-name">Psiquiatra</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Psicólogo','Terapia psicológica')">
+        <div class="spc-icon">💭</div>
+        <div class="spc-name">Psicólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Nutricionista','Nutrición y dieta')">
+        <div class="spc-icon">🥗</div>
+        <div class="spc-name">Nutricionista</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Urólogo','Sistema urinario')">
+        <div class="spc-icon">⚕️</div>
+        <div class="spc-name">Urólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Ginecóloga','Salud femenina')">
+        <div class="spc-icon">🌸</div>
+        <div class="spc-name">Ginecóloga</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Pediatra','Salud infantil')">
+        <div class="spc-icon">👶</div>
+        <div class="spc-name">Pediatra</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Neurólogo','Sistema nervioso')">
+        <div class="spc-icon">🧬</div>
+        <div class="spc-name">Neurólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Neurocirujano','Cirugía neurológica')">
+        <div class="spc-icon">🔭</div>
+        <div class="spc-name">Neurocirujano</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Ortopeda','Huesos y articulaciones')">
+        <div class="spc-icon">🦴</div>
+        <div class="spc-name">Ortopeda</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Neumólogo','Pulmones y respiración')">
+        <div class="spc-icon">🫁</div>
+        <div class="spc-name">Neumólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Cardiólogo Pediatra','Corazón infantil')">
+        <div class="spc-icon">❤️</div>
+        <div class="spc-name">Cardiólogo Pediatra</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Coloproctólogo','Colon y recto')">
+        <div class="spc-icon">🏥</div>
+        <div class="spc-name">Coloproctólogo</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Fisioterapia','Rehabilitación física')">
+        <div class="spc-icon">🤸</div>
+        <div class="spc-name">Fisioterapia</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="spc-card" onclick="selectSpc(this,'Electroencefalograma','Estudio cerebral digital')">
+        <div class="spc-icon">📊</div>
+        <div class="spc-name">Electroencefalograma</div>
+        <div class="check">✓</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn1" disabled onclick="goStep(2)">Continuar →</button>
+  </div>
+
+  <!-- STEP 2: Fecha y hora -->
+  <div class="card" id="sc2" style="display:none">
+    <div class="card-header">
+      <div class="card-icon">📅</div>
+      <h2>Elige fecha y hora</h2>
+    </div>
+    <p class="card-subtitle">Selecciona el día disponible que más te convenga para tu consulta.</p>
+    <div class="cal-header">
+      <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+      <span class="cal-month" id="calMonth"></span>
+      <button class="cal-nav" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div id="timeSection" style="display:none">
+      <div class="section-label">Horarios disponibles</div>
+      <div class="date-selected" id="dateDisplay"></div>
+      <div class="time-grid" id="timeGrid"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(1)">← Volver</button>
+      <button class="btn-primary" id="btn2" disabled style="flex:1" onclick="goStep(3)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Datos paciente -->
+  <div class="card" id="sc3" style="display:none">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <h2>Datos del paciente</h2>
+    </div>
+    <p class="card-subtitle">Completa tus datos para registrar la cita y enviarte la confirmación.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre completo *</label>
+        <input type="text" id="f-nombre" placeholder="Tu nombre completo" oninput="validateF3()">
+      </div>
+      <div class="form-group">
+        <label>Teléfono / WhatsApp *</label>
+        <input type="tel" id="f-tel" placeholder="7000-0000" oninput="validateF3()">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Edad</label>
+        <input type="number" id="f-edad" placeholder="Ej: 35" min="0" max="120">
+      </div>
+      <div class="form-group">
+        <label>¿Es tu primera visita?</label>
+        <select id="f-visita">
+          <option value="si">Sí, primera vez</option>
+          <option value="no">No, ya he venido</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Motivo de consulta o síntomas *</label>
+      <textarea id="f-motivo" placeholder="Describe brevemente tus síntomas o el motivo de tu consulta..." oninput="validateF3()"></textarea>
+    </div>
+    <div class="form-group">
+      <label>¿Tienes seguro médico o ISSS?</label>
+      <select id="f-seguro">
+        <option value="ninguno">Sin seguro / Pago particular</option>
+        <option value="isss">ISSS</option>
+        <option value="privado">Seguro privado</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(2)">← Volver</button>
+      <button class="btn-primary" id="btn3" disabled style="flex:1" onclick="goStep(4)">Revisar cita →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Confirmar -->
+  <div class="card" id="sc4" style="display:none">
+    <div class="card-header">
+      <div class="card-icon">✅</div>
+      <h2>Confirma tu cita</h2>
+    </div>
+    <p class="card-subtitle">Revisa los datos antes de confirmar. Recibirás un mensaje de confirmación.</p>
+    <div class="summary-box">
+      <h3>Resumen de la consulta</h3>
+      <div class="summary-row"><span class="summary-label">🩺 Especialidad</span><span class="summary-value" id="s-spc">—</span></div>
+      <div class="summary-row"><span class="summary-label">📅 Fecha</span><span class="summary-value" id="s-fecha">—</span></div>
+      <div class="summary-row"><span class="summary-label">⏰ Hora</span><span class="summary-value" id="s-hora">—</span></div>
+      <div class="summary-row"><span class="summary-label">👤 Paciente</span><span class="summary-value" id="s-nombre">—</span></div>
+      <div class="summary-row"><span class="summary-label">📱 Teléfono</span><span class="summary-value" id="s-tel">—</span></div>
+      <div class="summary-row"><span class="summary-label">📋 Motivo</span><span class="summary-value" id="s-motivo">—</span></div>
+      <div class="summary-row"><span class="summary-label">📍 Dirección</span><span class="summary-value">7ª Calle Poniente #3-2, Barrio El Pilar, Sonsonate</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(3)">← Editar</button>
+      <button class="btn-primary" style="flex:1" onclick="confirmar()">🎉 Confirmar Cita</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="card" id="sc-ok" style="display:none">
+    <div class="success-screen">
+      <div class="success-icon">✓</div>
+      <h2>¡Cita Registrada!</h2>
+      <p>Tu solicitud fue enviada exitosamente.<br>La clínica te confirmará por WhatsApp.</p>
+      <div class="confirm-code" id="cc"></div>
+      <p style="font-size:12px;color:var(--text-muted)">Código de confirmación — guárdalo</p>
+      <div style="background:#f0f5fb;border-radius:12px;padding:20px;text-align:left;margin:20px 0">
+        <div class="summary-row"><span class="summary-label">🩺 Especialidad</span><span class="summary-value" id="ok-spc">—</span></div>
+        <div class="summary-row"><span class="summary-label">📅 Fecha y Hora</span><span class="summary-value" id="ok-fecha">—</span></div>
+        <div class="summary-row"><span class="summary-label">📍 Dirección</span><span class="summary-value">7ª Calle Poniente #3-2, Barrio El Pilar, Sonsonate</span></div>
+        <div class="summary-row"><span class="summary-label">📞 Teléfono</span><span class="summary-value">2450-2133 / 7457-5938</span></div>
+      </div>
+      <div class="contact-buttons">
+        <a class="wa-btn" id="waBtn" href="#" target="_blank">💬 Confirmar por WhatsApp</a>
+        <a class="call-btn" href="tel:24502133">📞 Llamar a la clínica</a>
+      </div>
+      <br>
+      <button class="btn-back" onclick="reset()" style="width:100%;padding:13px;margin-top:8px">Agendar otra consulta</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
